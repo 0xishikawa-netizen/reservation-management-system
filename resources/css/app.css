@@ -1,0 +1,210 @@
+/**
+ * 本システム Design System — ベーススタイル。
+ * トークン（色）は Vuetify テーマが正本。ここは font / spacing / radius / shadow の
+ * CSS カスタムプロパティと、日本語 UI 向けの最小限の下地のみ。
+ */
+
+:root {
+    /* 余白の段階 */
+    --app-space-1: 4px;
+    --app-space-2: 8px;
+    --app-space-3: 12px;
+    --app-space-4: 16px;
+    --app-space-5: 24px;
+    --app-space-6: 32px;
+    --app-space-7: 48px;
+
+    /* 角の丸み */
+    --app-radius-sm: 4px;
+    --app-radius: 8px;
+    --app-radius-lg: 12px;
+
+    /* 奥行きは控えめに。強いドロップシャドウは使わない。 */
+    --app-shadow-1: 0 1px 2px rgb(18 25 60 / 6%), 0 1px 3px rgb(18 25 60 / 4%);
+    --app-shadow-2: 0 2px 10px rgb(18 25 60 / 8%);
+
+    /* 日本語優先のシステムフォントスタック（Web フォント非依存で高速・オフライン可）。
+       Windows の Meiryo / MS PGothic も候補に含める。 */
+    --app-font-sans:
+        "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+        "BIZ UDPGothic", Meiryo, "MS PGothic", system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+    /* Vuetify テーマ（plugins/vuetify.ts）が配色の正本。ここは first paint の下地のみ。 */
+    color: #1f2430;
+    background: #f5f6f8;
+    font-family: var(--app-font-sans);
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+/* Vuetify のタイポグラフィへ日本語向けの行間・字送りを与える */
+.v-application {
+    font-family: var(--app-font-sans);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+}
+
+.v-application :is(h1, h2, h3, .text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6) {
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* カード等の面はソフトシャドウで軽い奥行きだけ出す */
+.v-application .v-card {
+    box-shadow: var(--app-shadow-1);
+}
+
+.v-application .v-card--variant-flat {
+    border-color: #d9dee5;
+}
+
+/* キーボード操作時のフォーカスを常に見える形で残す（ブランドの紺色） */
+.v-application :focus-visible {
+    outline: 2px solid #1a2653;
+    outline-offset: 2px;
+}
+
+/* ページ全体の横スクロールは禁止（必要な箇所は各コンポーネント内で overflow-x） */
+html,
+body {
+    overflow-x: hidden;
+}
+
+/* ── ページネーション（本システム モダン）──
+   Vuetify 既定は選択中が見えづらいので、navy 塗り + 白文字で明快にする。 */
+.v-application .v-pagination__list {
+    gap: 4px;
+}
+
+.v-application .v-pagination__item .v-btn,
+.v-application .v-pagination__first .v-btn,
+.v-application .v-pagination__prev .v-btn,
+.v-application .v-pagination__next .v-btn,
+.v-application .v-pagination__last .v-btn {
+    min-width: 36px;
+    height: 36px;
+    border-radius: var(--app-radius);
+    color: #1f2430;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.v-application .v-pagination__item .v-btn:hover {
+    background: #eef0f4;
+}
+
+.v-application .v-pagination__item--is-active .v-btn {
+    background: #1a2653 !important;
+    color: #ffffff !important;
+}
+
+.v-application .v-pagination__item--is-active .v-btn .v-btn__overlay {
+    opacity: 0;
+}
+
+.v-application .v-pagination .v-btn--disabled {
+    opacity: 0.35;
+}
+
+/* ── 入力欄の標準幅（全画面共通。日付・月・年・時刻・人の名前） ── */
+:root {
+    --app-field-date: 200px;
+    --app-field-month: 180px;
+    --app-field-year: 150px;
+    --app-field-time: 140px;
+    --app-field-name: 300px;
+}
+
+/* 人の名前（顧客・スタッフ）の入力欄。 */
+.app-field-name {
+    width: var(--app-field-name);
+    max-width: 100%;
+    flex: 0 0 auto;
+}
+
+/*
+ * ── 文字サイズの共通化（全画面）──
+ * 入力欄・選択欄・ラベル・表・ボタンの文字を 14px 基準にそろえる。
+ * 見出しや集計の大きな数字（KPI）は各画面のまま。ブッキングボードの左パネルは PanelShell 側の 13px が優先される。
+ */
+.v-main .v-field,
+.v-main .v-field__input,
+.v-main .v-field input,
+.v-main .v-field textarea,
+.v-main .v-select__selection-text,
+.v-main .v-autocomplete__selection-text,
+.v-main .v-label {
+    font-size: 0.875rem;
+}
+
+.v-main .v-field-label--floating {
+    font-size: 0.75rem;
+}
+
+.v-main .v-messages,
+.v-main .v-messages__message {
+    font-size: 0.75rem;
+}
+
+.v-main .v-table > .v-table__wrapper > table > tbody > tr > td {
+    font-size: 0.875rem;
+}
+
+.v-main .v-table > .v-table__wrapper > table > thead > tr > th {
+    font-size: 0.8125rem;
+}
+
+.v-main .v-btn.v-btn--size-default {
+    font-size: 0.875rem;
+}
+
+.v-main .v-btn.v-btn--size-small {
+    font-size: 0.8125rem;
+}
+
+/*
+ * ── ボタンのアイコンは付けない（全画面共通）──
+ * 文字のボタンにアイコンが付いたり付かなかったりしてそろわないため、文字だけに統一する。
+ * アイコンだけのボタン（削除の×など）はそのまま。
+ */
+.v-btn:not(.v-btn--icon) > .v-btn__prepend,
+.v-btn:not(.v-btn--icon) > .v-btn__append {
+    display: none;
+}
+
+/* 日付を直接入力する欄（生年月日など）も、カレンダー付きの日付欄と同じ幅にする。 */
+.app-field-date {
+    width: var(--app-field-date);
+    max-width: 100%;
+    flex: 0 0 auto;
+}
+
+/*
+ * ── 入力欄の最大幅（全画面共通）──
+ * 入力欄が画面いっぱいに伸びて長くなりすぎないよう、内容に応じた上限を決める。
+ * 一般の入力・選択 400px／数値・金額 200px／複数選択 560px／メモ 640px。
+ * ブッキングボードの左パネル（.panel-shell）は対象外。並べ方（グリッド）で幅を決めている欄は、
+ * それより狭いのでこの上限の影響を受けない。
+ */
+.v-main .v-input:not(.v-checkbox):not(.v-switch):not(.v-radio-group):not(.v-slider):not(.v-textarea):not(.panel-shell .v-input) {
+    max-width: 400px;
+}
+
+.v-main .v-input:is(.v-select--multiple, .v-autocomplete--multiple, .v-combobox--multiple):not(.panel-shell .v-input) {
+    max-width: 560px;
+}
+
+.v-main .v-input:has(input[type="number"], input[inputmode="numeric"]):not(.panel-shell .v-input) {
+    max-width: 200px;
+}
+
+.v-main .v-textarea:not(.panel-shell .v-textarea) {
+    max-width: 640px;
+}

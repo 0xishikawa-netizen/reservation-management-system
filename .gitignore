@@ -1,0 +1,41 @@
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/.phpunit.result.cache
+/.phpunit.cache
+/bootstrap/cache/*.php
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+/.nova
+/.zed
+.DS_Store
+.env
+.env.backup
+.env.production
+.env.*.local
+docker-compose.override.yml
+/tools/probe-output*.txt
+
+# ローカル検証で生成した帳票出力（Phase 11 検証証跡。リポジトリには含めない）
+/outputs/
+
+# バックアップの保存先（DBダンプ・個人情報を含むため絶対にコミットしない。Task 11-33）
+/storage/backups/
+
+# 開発エージェントの作業ファイル
+/reports/
+/private/
+.claude/settings.local.json
+
+# ローカルの SQLite ファイル
+/database/*.sqlite

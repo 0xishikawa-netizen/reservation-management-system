@@ -1,0 +1,123 @@
+.schedule-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--app-space-5) var(--app-space-6);
+    padding: var(--app-space-2) var(--app-space-4) !important;
+}
+
+/* v-container の既定パディング(24px)を打ち消して、画面の一番左（x=0）から表示する。 */
+.schedule-topbar,
+.board-layout {
+    margin-left: calc(-1 * var(--app-space-5));
+}
+
+/* 元タイトル位置の行。カードに乗せず単独で置くため、ここだけ独自にモダンな見た目を付ける。 */
+.schedule-topbar {
+    /* ヘッダー直下の余白（v-containerの既定パディング24px）も詰める。 */
+    margin-top: calc(-1 * var(--app-space-4));
+    background: rgb(var(--v-theme-surface));
+    border-radius: var(--app-radius);
+    border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+    box-shadow: var(--app-shadow-1);
+}
+
+.schedule-topbar .toolbar-staff {
+    flex: 0 1 360px;
+}
+
+.preview-service-name {
+    display: block;
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 0.875rem;
+}
+
+.preview-service-selection {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 0.8125rem;
+}
+
+.toolbar-period {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: var(--app-space-2);
+    padding-right: var(--app-space-5);
+    border-right: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+}
+
+.toolbar-period :deep(.v-btn) {
+    height: 40px;
+    border-radius: 999px;
+}
+
+.toolbar-period :deep(.v-btn--icon) {
+    width: 40px;
+}
+
+.toolbar-field {
+    flex: 0 1 auto;
+}
+
+/* DateField内部(v-text-field)はスコープ属性が付かないため :deep() で当てる。 */
+:deep(.toolbar-date) {
+    width: 208px;
+    flex: 0 0 208px;
+}
+
+:deep(.toolbar-date input) {
+    min-width: 0;
+}
+
+.toolbar-staff {
+    flex: 1 1 230px;
+    min-width: 220px;
+}
+
+.toolbar-mode {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--app-space-2);
+}
+
+.toolbar-mode--right {
+    margin-left: auto;
+}
+
+.toolbar-label {
+    color: rgb(var(--v-theme-on-surface));
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+.toolbar-toggle :deep(.v-btn) {
+    min-width: 48px;
+    padding-inline: 12px;
+}
+
+.toolbar-today {
+    font-weight: 800;
+    font-size: 1rem;
+    padding-inline: var(--app-space-5);
+}
+
+.toolbar-today :deep(.v-btn__content) {
+    color: #ffffff;
+}
+
+.toolbar-today--current {
+    box-shadow: 0 0 0 2px rgba(var(--v-theme-primary), 0.35);
+}
+
+.toolbar-daydrop--hover {
+    box-shadow: 0 0 0 2px rgba(var(--v-theme-primary), 0.6) inset;
+}

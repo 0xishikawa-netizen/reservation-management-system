@@ -1,0 +1,15 @@
+Copyright (c) 2026 石川 達哉 (Tatsuya Ishikawa)
+
+All rights reserved.
+
+このリポジトリは、採用選考などで内容を確認していただくために公開しています。
+閲覧と、手元での動作確認は自由です。著作者の許可なく、複製物の再配布、改変物の公開、
+商用利用はできません。
+
+This repository is published so that its contents can be reviewed, for example in a
+hiring process. You may read it and run it locally. Redistribution, publication of
+modified versions and commercial use are not permitted without the author's permission.
+
+依存ライブラリと、Laravel の初期構成に由来するファイルは、それぞれのライセンスに従います。
+Third-party dependencies and files originating from the Laravel skeleton remain under
+their own licenses.

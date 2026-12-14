@@ -1,0 +1,28 @@
+{
+  "model": "gpt-6.3-astra",
+  "minimumCliVersion": "0.177.1",
+  "timeoutMinutes": 20,
+  "modes": {
+    "investigate": { "effort": "high", "sandbox": "read-only" },
+    "design": { "effort": "xhigh", "sandbox": "read-only" },
+    "debug": { "effort": "xhigh", "sandbox": "read-only" },
+    "review": {
+      "effort": "high",
+      "sandbox": "read-only",
+      "schema": "scripts/codex/review.schema.json"
+    },
+    "security-review": {
+      "effort": "xhigh",
+      "sandbox": "read-only",
+      "schema": "scripts/codex/review.schema.json"
+    },
+    "final-review": {
+      "effort": "xhigh",
+      "sandbox": "read-only",
+      "schema": "scripts/codex/review.schema.json"
+    },
+    "implement": { "effort": "high", "sandbox": "workspace-write" },
+    "test": { "effort": "high", "sandbox": "workspace-write" },
+    "refactor": { "effort": "xhigh", "sandbox": "workspace-write" }
+  }
+}
